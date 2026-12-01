@@ -1,0 +1,13 @@
+{
+  "name": "ai-work-buddy",
+  "version": "1.0.0",
+  "description": "AI Work Buddy - productivity companion with Gemini AI and ESP32 LED matrix",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}
