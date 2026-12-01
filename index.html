@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070d">
+  <title>AI Work Buddy ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+      <span>♡</span> AI Work Buddy
+    </div>
+
+    <nav class="navigation">
+      <a href="#" class="nav-link active" data-page="dashboard">⌂ Dashboard</a>
+      <a href="#" class="nav-link" data-page="assistant">✧ AI Assistant</a>
+      <a href="#" class="nav-link" data-page="timer">◷ Focus Timer</a>
+      <a href="#" class="nav-link" data-page="notes">▤ My Notes</a>
+      <a href="#" class="nav-link" data-page="notifications">♧ Notifications</a>
+      <a href="#" class="nav-link" data-page="pet">♡ Mochi</a>
+      <a href="#" class="nav-link" data-page="voice">♫ Voice Assistant</a>
+      <a href="#" class="nav-link" data-page="device">▣ ESP32 Device</a>
+      <a href="#" class="nav-link" data-page="stats">▥ My Progress</a>
+      <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div>Made with ♡</div>
+      <small>Study smart. Stay happy.</small>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <button id="menuToggle" class="menu-btn">☰</button>
+
+      <div class="topbar-title">
+        <h2 id="pageTitle">Dashboard</h2>
+        <p>Your little productivity space ✨</p>
+      </div>
+
+      <div class="status" id="connectionStatus">
+        <span>●</span> Device not connected
+      </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+      <div class="hero">
+        <div class="hero-content">
+          <span class="tag">YOUR PERSONAL STUDY COMPANION</span>
+          <h1>Welcome to AI Work Buddy ♡</h1>
+          <p>Your little buddy is here to help you stay focused, organised and motivated.</p>
+          <button data-page="assistant" class="action-button">
+            Talk to your AI ✧
+          </button>
+        </div>
+
+        <div class="hero-icon">🌙</div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Your Overview</h2>
+        <p>A little progress every day.</p>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="card stat-card">
+          <span class="stat-icon">◷</span>
+          <p>Focus Minutes</p>
+          <h2 id="totalFocus">0</h2>
+        </div>
+
+        <div class="card stat-card">
+          <span class="stat-icon">✧</span>
+          <p>Study Sessions</p>
+          <h2 id="totalSessions">0</h2>
+        </div>
+
+        <div class="card stat-card">
+          <span class="stat-icon">▤</span>
+          <p>Total Notes</p>
+          <h2 id="totalNotes">0</h2>
+        </div>
+
+        <div class="card stat-card">
+          <span class="stat-icon">♡</span>
+          <p>Mochi XP</p>
+          <h2 id="totalXP">0</h2>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <h2>Quick Actions</h2>
+      </div>
+
+      <div class="quick-grid">
+        <button class="card action-card" data-page="timer">
+          <span>◷</span>
+          <strong>Start Focus</strong>
+          <small>Begin a study session</small>
+        </button>
+
+        <button class="card action-card" data-page="notes">
+          <span>▤</span>
+          <strong>Add Notes</strong>
+          <small>Save your ideas</small>
+        </button>
+
+        <button class="card action-card" data-page="assistant">
+          <span>✧</span>
+          <strong>Ask AI</strong>
+          <small>Get study assistance</small>
+        </button>
+
+        <button class="card action-card" data-page="pet">
+          <span>♡</span>
+          <strong>Visit Mochi</strong>
+          <small>Play with your buddy</small>
+        </button>
+      </div>
+
+      <div class="card dashboard-message">
+        <h3>Buddy Status ✨</h3>
+        <p id="buddyStatus">Your buddy is ready to help you!</p>
+      </div>
+
+      <div class="card dashboard-message">
+        <h3>Daily Motivation</h3>
+        <p id="productivitySummary">
+          Small progress is still progress. Keep going! ♡
+        </p>
+      </div>
+
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <section class="page" id="assistant">
+
+      <div class="card assistant-card">
+
+        <div class="page-heading">
+          <div>
+            <h2>AI Assistant ✧</h2>
+            <p>Your personal AI study companion.</p>
+          </div>
+          <span class="online-tag">● Ready</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="bot-message">
+            Hey! I'm your Work Buddy. What shall we learn today? ♡
+          </div>
+        </div>
+
+        <div class="suggestions">
+          <button type="button" class="suggestion">Explain a topic</button>
+          <button type="button" class="suggestion">Help me study</button>
+          <button type="button" class="suggestion">Give me ideas</button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask your Work Buddy anything..."
+            required
+          >
+          <button type="submit">Send ↑</button>
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- POMODORO TIMER -->
+    <section class="page" id="timer">
+
+      <div class="card timer-card">
+
+        <h2>Focus Timer ◷</h2>
+        <p>Focus on your goals, one session at a time.</p>
+
+        <div class="timer-modes">
+          <button type="button" data-mode="focus">Focus</button>
+          <button type="button" data-mode="short">Short Break</button>
+          <button type="button" data-mode="long">Long Break</button>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">
+          25:00
+        </div>
+
+        <p class="timer-caption">You've got this! ♡</p>
+
+        <div class="timer-controls">
+          <button id="startTimer">Start</button>
+          <button id="pauseTimer">Pause</button>
+          <button id="resetTimer">Reset</button>
+        </div>
+
+        <div class="timer-settings">
+
+          <label>
+            Focus Duration (minutes)
+            <input type="number" id="focusDuration" value="25" min="1">
+          </label>
+
+          <label>
+            Short Break (minutes)
+            <input type="number" id="shortDuration" value="5" min="1">
+          </label>
+
+          <label>
+            Long Break (minutes)
+            <input type="number" id="longDuration" value="15" min="1">
+          </label>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="notes">
+
+      <div class="card">
+
+        <h2>My Notes ▤</h2>
+        <p>Keep all your important ideas in one place.</p>
+
+        <form id="noteForm" class="form-layout">
+
+          <input
+            type="text"
+            id="noteTitle"
+            placeholder="Enter note title..."
+            required
+          >
+
+          <textarea
+            id="noteContent"
+            placeholder="Write your notes here..."
+            rows="5"
+            required
+          ></textarea>
+
+          <select id="noteCategory">
+            <option value="Study">Study</option>
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Ideas">Ideas</option>
+          </select>
+
+          <button type="submit">♡ Save Note</button>
+
+        </form>
+
+      </div>
+
+      <div class="notes-container">
+        <h3>Saved Notes</h3>
+        <div id="notesList" class="notes-list"></div>
+      </div>
+
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section class="page" id="notifications">
+
+      <div class="card">
+
+        <h2>Notifications & Reminders ♧</h2>
+        <p>Never forget your important tasks.</p>
+
+        <form id="reminderForm" class="chat-form">
+
+          <input
+            type="text"
+            id="reminderInput"
+            placeholder="Add a reminder..."
+            required
+          >
+
+          <button type="submit">Add</button>
+
+        </form>
+
+        <div id="reminderList" class="reminder-list"></div>
+
+      </div>
+
+      <div class="card">
+        <h3>Device Notifications</h3>
+        <p id="notificationStatus">
+          Phone notification connection will be added through the companion app.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- MOCHI PET -->
+    <section class="page" id="pet">
+
+      <div class="card pet-card">
+
+        <span class="tag">YOUR LITTLE DIGITAL PET</span>
+
+        <h2>Meet Mochi ♡</h2>
+
+        <div id="petCharacter" class="pet-character">
+          🐱
+        </div>
+
+        <h2 id="petName">Mochi</h2>
+
+        <p id="petMood">Happy and waiting for you!</p>
+
+        <div class="pet-level">
+          <span>Level <strong id="petLevel">1</strong></span>
+          <span id="xpText">0 XP</span>
+        </div>
+
+        <div class="progress">
+          <div id="xpProgress"></div>
+        </div>
+
+        <div class="pet-actions">
+
+          <button id="feedPet">♡ Feed Mochi</button>
+          <button id="playPet">✧ Play</button>
+          <button id="petStudy">◷ Study Together</button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VOICE ASSISTANT -->
+    <section class="page" id="voice">
+
+      <div class="card voice-card">
+
+        <h2>Voice Assistant ♫</h2>
+
+        <p>Talk to your Work Buddy using your voice.</p>
+
+        <div class="voice-animation">🎙</div>
+
+        <button id="voiceButton">Start Speaking</button>
+
+        <p id="voiceStatus">Waiting for your voice...</p>
+
+        <div id="voiceResult" class="voice-result"></div>
+
+      </div>
+
+    </section>
+
+    <!-- ESP32 DEVICE -->
+    <section class="page" id="device">
+
+      <div class="card device-card">
+
+        <h2>ESP32 Device Connection ▣</h2>
+
+        <p>Connect your physical AI Work Buddy to this dashboard.</p>
+
+        <div class="device-illustration">
+          <div>▦</div>
+          <h3>MAX7219 · 8×8 LED Matrix</h3>
+          <p>Powered by ESP32</p>
+        </div>
+
+        <label for="deviceIP">ESP32 IP Address</label>
+
+        <input
+          type="text"
+          id="deviceIP"
+          placeholder="Example: 192.168.1.100"
+        >
+
+        <div class="device-actions">
+          <button id="connectDevice">Connect Device</button>
+          <button id="disconnectDevice">Disconnect</button>
+        </div>
+
+        <div class="device-divider"></div>
+
+        <h3>Send Message to LED Display</h3>
+
+        <form id="deviceMessageForm" class="chat-form">
+
+          <input
+            type="text"
+            id="deviceMessage"
+            placeholder="Enter a message..."
+            required
+          >
+
+          <button type="submit">Send ↑</button>
+
+        </form>
+
+        <h3>Quick Display Commands</h3>
+
+        <div class="device-actions">
+          <button id="helloDevice">Hello</button>
+          <button id="studyDevice">Study Mode</button>
+          <button id="petDevice">Mochi</button>
+          <button id="clearDevice">Clear Display</button>
+        </div>
+
+        <p id="deviceStatus">Device not connected.</p>
+
+      </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="page" id="stats">
+
+      <div class="card">
+
+        <h2>My Progress ▥</h2>
+        <p>Your productivity journey.</p>
+
+        <div class="stats-grid">
+
+          <div class="card stat-card">
+            <p>Focus Minutes</p>
+            <h2 id="statsFocus">0</h2>
+          </div>
+
+          <div class="card stat-card">
+            <p>Study Sessions</p>
+            <h2 id="statsSessions">0</h2>
+          </div>
+
+          <div class="card stat-card">
+            <p>Notes Created</p>
+            <h2 id="statsNotes">0</h2>
+          </div>
+
+          <div class="card stat-card">
+            <p>Mochi XP</p>
+            <h2 id="statsXP">0</h2>
+          </div>
+
+        </div>
+
+        <div class="progress-card">
+          <h3>Your Daily Motivation ✨</h3>
+          <p id="statsSummary">Every small step counts!</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+
+      <div class="card">
+
+        <h2>Settings ⚙</h2>
+        <p>Customise your Work Buddy.</p>
+
+        <div class="form-layout">
+
+          <label for="userName">Your Name</label>
+          <input
+            type="text"
+            id="userName"
+            placeholder="Enter your name"
+          >
+
+          <label for="petNameInput">Mochi's Name</label>
+          <input
+            type="text"
+            id="petNameInput"
+            placeholder="Mochi"
+          >
+
+          <button id="exportData">Export My Data</button>
+
+          <button id="clearData" class="danger-button">
+            Clear All Data
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>AI Work Buddy ♡ Made for better days.</p>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
